@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300">
+<rect width="1200" height="300" fill="#0d1220"/>
+<circle cx="1050" cy="60" r="70" fill="#2364f4" opacity="0.25"/>
+<circle cx="1120" cy="220" r="90" fill="#f274f7" opacity="0.18"/>
+<text x="60" y="110" fill="#ffffff" font-size="42" font-family="Arial" font-weight="700">Raphael Guerra</text>
+<text x="60" y="155" fill="#0dc2ff" font-size="26" font-family="Arial">Founder &amp; Lead Developer @ i9 Soluções Inteligentes</text>
+<text x="60" y="205" fill="#c8d4e3" font-size="24" font-family="Arial">Turning Ideas into Intelligent Solutions</text>
+<line x1="60" y1="225" x2="520" y2="225" stroke="#2364f4" stroke-width="4"/>
+</svg>
