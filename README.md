@@ -1,7 +1,7 @@
 # Raphael Guerra
 
 <p align="center">
-  <img src="assets/banner.svg" alt="Banner"/>
+  <img src="banner.svg" alt="Banner"/>
 </p>
 
 <h1 align="center">👋 Hi, I'm Raphael Guerra</h1>
