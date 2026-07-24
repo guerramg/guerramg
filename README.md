@@ -62,3 +62,67 @@ Gerente de TI y Desarrollador Full Stack & Mobile especializado en infraestructu
 - 🐙 https://github.com/guerramg
 
 > Passionate about backend development, investments, motorcycles and traveling.
+
+---
+
+## 🐳 Docker PHP 8.3
+
+Este repositório agora inclui um ambiente Docker para rodar o projeto localmente e também publicar em uma VPS/CyberPanel com PHP 8.3.
+
+### Requisitos
+
+- Docker
+- Docker Compose v2
+
+### Rodar localmente
+
+```bash
+cp .env.example .env
+docker compose up -d --build
+```
+
+Acesse:
+
+- Aplicação: http://localhost:8080
+- Healthcheck: http://localhost:8080/health.php
+
+### Usar a imagem local do template PHP
+
+Se você já tem uma imagem local de template PHP, informe o nome dela no `.env`:
+
+```env
+PHP_BASE_IMAGE=nome-da-sua-imagem-template:tag
+```
+
+Depois reconstrua:
+
+```bash
+docker compose build --no-cache
+docker compose up -d
+```
+
+Por padrão, o build usa `php:8.3-apache`.
+
+### Deploy na VPS/CyberPanel
+
+1. Envie os arquivos para a VPS.
+2. Copie o arquivo de ambiente:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+3. Ajuste `APP_PORT` no `.env` para uma porta interna livre, por exemplo `8080`.
+4. Suba o container:
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+5. No CyberPanel, configure o domínio/subdomínio como proxy reverso apontando para:
+
+   ```text
+   http://127.0.0.1:8080
+   ```
+
+> Caso mude `APP_PORT`, use a mesma porta na configuração do proxy reverso.

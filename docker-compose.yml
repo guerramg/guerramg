@@ -1,0 +1,23 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      args:
+        PHP_BASE_IMAGE: ${PHP_BASE_IMAGE:-php:8.3-apache}
+        APP_ENV: ${APP_ENV:-local}
+    image: ${APP_IMAGE:-guerramg-php83:local}
+    container_name: ${APP_CONTAINER:-guerramg_app}
+    restart: unless-stopped
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+    ports:
+      - "${APP_PORT:-8080}:80"
+    volumes:
+      - ./:/var/www/html
+    healthcheck:
+      test: ["CMD-SHELL", "php -r \"exit(@file_get_contents('http://127.0.0.1/health.php') === 'ok' ? 0 : 1);\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
